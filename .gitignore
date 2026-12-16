@@ -1,0 +1,15 @@
+build/
+*.o
+*.d
+*.img
+*.sym
+*.asm
+fs.img
+xv6.img
+*.pro.user
+moc_*
+ui_*
+bin/
+receipts/
+ledger.txt
+__pycache__/
