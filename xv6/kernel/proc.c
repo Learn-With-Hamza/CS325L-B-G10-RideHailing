@@ -124,6 +124,8 @@ allocproc(void)
 found:
   p->pid = allocpid();
   p->state = USED;
+    p->start_tick = ticks;
+  p->run_ticks = 0;
 
   // Allocate a trapframe page.
   if ((p->trapframe = (struct trapframe *)kalloc()) == 0) {
@@ -355,6 +357,7 @@ kexit(int status)
   acquire(&p->lock);
 
   p->xstate = status;
+    p->run_ticks = ticks - p->start_tick;
   p->state = ZOMBIE;
 
   release(&wait_lock);
